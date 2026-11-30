@@ -1537,3 +1537,86 @@ ul, ol { list-style: none; padding: 0; }
   .nav, .to-top, .cursor-glow, .scroll-progress, .lightbox, .hero__aurora, .hero__grain { display: none !important; }
   body { background: #fff; color: #000; }
 }
+
+/* ══ REVIEWS ══ */
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(.85rem, .5rem + 1vw, 1.35rem);
+}
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.4rem, 1.1rem + 1vw, 2rem);
+  border-radius: var(--r-lg);
+  background: var(--glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--glass-sheen);
+  transition: transform var(--t-mid), border-color var(--t-mid), background var(--t-mid);
+}
+.review:hover {
+  transform: translateY(-4px);
+  background: var(--glass-raised);
+  border-color: var(--glass-line-hi);
+}
+.review__stars {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: #FBBF24;
+  font-size: 1rem;
+  letter-spacing: .12em;
+}
+.review__stars span {
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  letter-spacing: .02em;
+}
+.review__text {
+  color: var(--text);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  flex: 1;
+}
+.review__who {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--glass-line);
+}
+.review__avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent-grad);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.review__name { font-weight: 600; font-size: var(--fs-sm); color: var(--text); }
+.review__meta { font-size: var(--fs-xs); color: var(--text-3); }
+.review__tag {
+  margin-left: auto;
+  padding: .3rem .65rem;
+  border-radius: var(--r-full);
+  border: 1px solid var(--glass-line);
+  font-size: .7rem;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.reviews__note {
+  margin-top: 2rem;
+  text-align: center;
+  color: var(--text-3);
+  font-size: var(--fs-sm);
+}
+.reviews__note a { color: var(--emerald-lift); }
+@media (max-width: 1080px) { .reviews { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px)  { .reviews { grid-template-columns: 1fr; } }
