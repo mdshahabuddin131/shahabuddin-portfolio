@@ -328,8 +328,9 @@
       <p class="sec-lead">Verified reviews from clients in the USA, Canada and Spain.</p>
     </header>
 
-    <div class="reviews">
-      <article class="review reveal">
+    <div class="reviews-marquee reveal" id="reviewsMarquee">
+    <div class="reviews" id="reviewsTrack">
+      <article class="review">
         <p class="review__stars">★★★★★ <span>5.0</span></p>
         <p class="review__text">“Amazing job here! proactive! amazing b roll and feedback! fast delivery”</p>
         <footer class="review__who">
@@ -339,7 +340,7 @@
         </footer>
       </article>
 
-      <article class="review reveal" data-delay="1">
+      <article class="review">
         <p class="review__stars">★★★★☆ <span>4.7</span></p>
         <p class="review__text">“We had a great experience and really felt our topic was executed appropriately. He was very cooperative and even added some additional tips on how we could make the quality of our raw footage better! Thank you! Will book again.”</p>
         <footer class="review__who">
@@ -348,7 +349,7 @@
         </footer>
       </article>
 
-      <article class="review reveal" data-delay="2">
+      <article class="review">
         <p class="review__stars">★★★★★ <span>5.0</span></p>
         <p class="review__text">“Exceeded my expectations and always went above and beyond to ensure I was satisfied. Highly recommend.”</p>
         <footer class="review__who">
@@ -358,7 +359,7 @@
         </footer>
       </article>
 
-      <article class="review reveal">
+      <article class="review">
         <p class="review__stars">★★★★★ <span>5.0</span></p>
         <p class="review__text">“really happy with my final VSL product! he worked hard, understood the assignment, put in a lot of time and effort. thank you so much for helping out on this project well done!”</p>
         <footer class="review__who">
@@ -367,7 +368,7 @@
         </footer>
       </article>
 
-      <article class="review reveal" data-delay="1">
+      <article class="review">
         <p class="review__stars">★★★★★ <span>5.0</span></p>
         <p class="review__text">“video came out great”</p>
         <footer class="review__who">
@@ -376,7 +377,7 @@
         </footer>
       </article>
 
-      <article class="review reveal" data-delay="2">
+      <article class="review">
         <p class="review__stars">★★★★★ <span>5.0</span></p>
         <p class="review__text">“best and good job”</p>
         <footer class="review__who">
@@ -386,6 +387,21 @@
         </footer>
       </article>
     </div>
+    </div>
+    <script>
+    /* Duplicate the review cards once so the CSS marquee can loop seamlessly. */
+    (function () {
+      var track = document.getElementById('reviewsTrack');
+      if (!track) return;
+      Array.prototype.slice.call(track.children).forEach(function (card) {
+        var copy = card.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        copy.classList.remove('reveal');
+        track.appendChild(copy);
+      });
+      track.classList.add('is-looping');
+    })();
+    </script>
 
     <p class="reviews__note reveal">All reviews are from my <a href="https://www.fiverr.com/s/1EAzoVz" target="_blank" rel="noopener noreferrer">Fiverr profile</a>.</p>
   </div>

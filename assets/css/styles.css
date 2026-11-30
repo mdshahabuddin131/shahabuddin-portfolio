@@ -1539,11 +1539,27 @@ ul, ol { list-style: none; padding: 0; }
 }
 
 /* ══ REVIEWS ══ */
-.reviews {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(.85rem, .5rem + 1vw, 1.35rem);
+/* Auto-scrolling marquee: cards are duplicated by an inline script, and the
+   track slides left by exactly half its width, so the loop is seamless. */
+.reviews-marquee {
+  overflow: hidden;
+  padding-block: .5rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
+.reviews {
+  --gap: clamp(.85rem, .5rem + 1vw, 1.35rem);
+  display: flex;
+  gap: var(--gap);
+  width: max-content;
+}
+.reviews.is-looping { animation: reviews-scroll 45s linear infinite; }
+.reviews-marquee:hover .reviews,
+.reviews-marquee:focus-within .reviews { animation-play-state: paused; }
+@keyframes reviews-scroll {
+  to { transform: translateX(calc(-50% - var(--gap) / 2)); }
+}
+.reviews .review { width: min(360px, 80vw); flex: none; }
 .review {
   display: flex;
   flex-direction: column;
@@ -1618,5 +1634,9 @@ ul, ol { list-style: none; padding: 0; }
   font-size: var(--fs-sm);
 }
 .reviews__note a { color: var(--emerald-lift); }
-@media (max-width: 1080px) { .reviews { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 640px)  { .reviews { grid-template-columns: 1fr; } }
+
+/* Reduced motion: no auto-scroll, let people swipe/scroll the row instead. */
+@media (prefers-reduced-motion: reduce) {
+  .reviews.is-looping { animation: none; }
+  .reviews-marquee { overflow-x: auto; }
+}
